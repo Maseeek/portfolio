@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Systems Placement Developer at Next plc (FTSE 100) · First-Class BSc CS at Loughborough. Sole owner of NEOS AI Attribution 2.0, lead on the Item Tracker Blazor → React port, and creator of Do It &amp; Nothing But Net.">
 <meta name="twitter:image" content="https://maciekgeneja.me/og-card.png">
 <meta name="twitter:image:alt" content="Maciek Geneja — Enterprise Systems, Applied AI &amp; Full-Stack Engineer">
-<script>(function(){var d=document.documentElement;d.classList.add('js');var sysDark=!window.matchMedia||window.matchMedia('(prefers-color-scheme: dark)').matches;d.setAttribute('data-theme',sysDark?'dark':'light');})()</script>
+<script>(function(){var d=document.documentElement;d.classList.add('js');var s=null;try{s=localStorage.getItem('mg-theme');}catch(e){}var sysDark=s?s==='dark':(!window.matchMedia||window.matchMedia('(prefers-color-scheme: dark)').matches);d.setAttribute('data-theme',sysDark?'dark':'light');})()</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Maciek Geneja","jobTitle":"Enterprise Systems, Applied AI & Full-Stack Software Engineer","url":"https://maciekgeneja.me","image":"https://maciekgeneja.me/og-card.png","email":"mailto:maciekgeneja@gmail.com","telephone":"+447383557416","address":{"@type":"PostalAddress","addressLocality":"Cambridge","addressCountry":"UK"},"alumniOf":"Loughborough University","worksFor":{"@type":"Organization","name":"Next plc"},"sameAs":["https://github.com/Maseeek","https://www.linkedin.com/in/maciekgeneja","https://x.com/maseeek"]}</script>
 <style>{{BASE_CSS}}
 {{EXTRA_CSS}}</style>
@@ -74,6 +74,7 @@
       <a href="#placement" data-nav="placement">Experience</a>
       <a href="#work" data-nav="work">Live Apps</a>
       <a href="#opensource" data-nav="opensource">Open Source</a>
+      <a class="nav-writing" href="/blog" data-nav="writing">Writing</a>
       <a href="#foundations" data-nav="foundations">Background</a>
       <a href="#about" data-nav="about">About</a>
       <span class="nav-time" title="My local time"><i class="dot" aria-hidden="true"></i>UK <span data-uk-time>--:--</span></span>
@@ -462,11 +463,83 @@
     </div>
   </section>
 
-  <!-- 04. ACADEMIC HONOURS, STACK & EXPERIENCE -->
+  <!-- 04. WRITING & TECHNICAL CASE STUDIES -->
+  <section class="writing wrap reveal" id="writing" aria-labelledby="writing-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow muted"><span class="sec-num">04</span> · Writing<span class="sec-extra"> · Engineering blog &amp; case studies</span></p>
+        <h2 id="writing-title">Notes from<br>the build.</h2>
+      </div>
+      <a class="wr-head-link" href="/blog">Browse all 11 pieces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+
+    <a class="wr-feature" href="/blog/architecting-distributed-ai-inference">
+      <div class="wr-media">
+        <img src="/blog/img/nbn-dash.webp" srcset="/blog/img/nbn-dash-800.webp 800w, /blog/img/nbn-dash.webp 1024w" sizes="(max-width: 1050px) calc(100vw - 56px), 560px" width="1024" height="506" loading="lazy" decoding="async" alt="Nothing But Net analytics dashboard showing shot trajectory telemetry">
+      </div>
+      <div class="wr-copy">
+        <p class="wr-eyebrow"><span class="wr-badge">Featured article</span><span>2 min read · 19 Aug 2026</span></p>
+        <h3>Architecting distributed AI inference for low-latency vision</h3>
+        <p>How separating frame capture from inference, with POSIX shared-memory ring buffers and ONNX Runtime on TensorRT, took a live vision pipeline's p99 latency from <strong>84 ms to 12.4 ms</strong>.</p>
+        <div class="wr-foot">
+          <span class="wr-tags">AI systems · Computer vision · Distributed systems</span>
+          <span class="wr-cue">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <div class="wr-grid">
+      <a class="wr-card" href="/blog/nothing-but-net">
+        <div class="wr-card-top">
+          <span class="wr-kind">Live product · Case study</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </div>
+        <h3>Nothing But Net</h3>
+        <p>How a phone clip becomes a release angle: 640px normalization, 5r Hough ROI tracking, 300px jump clamps, and parabolic arc fitting.</p>
+        <p class="wr-card-meta">2025 · 2 min · React 19 · OpenCV · Kotlin</p>
+      </a>
+
+      <a class="wr-card" href="/blog/enterprise-agentic-systems">
+        <div class="wr-card-top">
+          <span class="wr-kind">Infrastructure · Case study</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </div>
+        <h3>The Lab</h3>
+        <p>Running coding agents across a Pop!_OS laptop and a Windows RTX 3060 Ti desktop over Tailscale, with repo rules that keep output reviewable.</p>
+        <p class="wr-card-meta">2026 · 2 min · T3 Code · Tailscale · CUDA</p>
+      </a>
+
+      <a class="wr-card" href="/blog/do-it">
+        <div class="wr-card-top">
+          <span class="wr-kind">Live product · Case study</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </div>
+        <h3>Do It</h3>
+        <p>Calibrating ten habit areas to a 240-point daily par, slot-level Postgres RLS, and server-only AES-256-GCM wearable token encryption.</p>
+        <p class="wr-card-meta">2026 · 2 min · Next.js 16 · Supabase RLS</p>
+      </a>
+    </div>
+
+    <div class="wr-strip">
+      <div class="wr-strip-links" aria-label="More case studies on the blog">
+        <span class="wr-strip-label">More write-ups</span>
+        <a href="/blog/led-remote-control">Lumina</a>
+        <a href="/blog/lyricforge">LyricForge</a>
+        <a href="/blog/make-it-all">Make-It-All</a>
+        <a href="/blog/ent-care-hub">ENT Care Hub</a>
+        <a href="/blog/embedded-payroll-system">Embedded Payroll</a>
+        <a href="/blog/event-ticket-booking">Event Ticket Booking</a>
+        <a href="/blog/python-basketball-analysis">Python Basketball</a>
+      </div>
+      <a class="action-pill wr-all-btn" href="/blog">Visit the blog · 11 pieces ↗︎</a>
+    </div>
+  </section>
+
+  <!-- 05. ACADEMIC HONOURS, STACK & EXPERIENCE -->
   <section class="specs wrap" id="foundations" aria-labelledby="specs-title">
     <div class="section-heading reveal">
       <div>
-        <p class="eyebrow muted">04 · Academic honours &amp; core stack</p>
+        <p class="eyebrow muted">05 · Academic honours &amp; core stack</p>
         <h2 id="specs-title">First-Class degree.<br>Systems, ML &amp; web stack.</h2>
       </div>
       <p class="desktop-only">BSc Computer Science at Loughborough University<br>and the technologies I ship with daily.</p>
@@ -524,11 +597,11 @@
     </div>
   </section>
 
-  <!-- 05. ABOUT -->
+  <!-- 06. ABOUT -->
   <section class="about-section wrap" id="about" aria-labelledby="about-title">
     <div class="section-heading reveal">
       <div>
-        <p class="eyebrow muted">05 · Background &amp; outside work</p>
+        <p class="eyebrow muted">06 · Background &amp; outside work</p>
         <h2 id="about-title">Beyond the code.</h2>
       </div>
       <p class="desktop-only">English &amp; Polish (native bilingual).<br>Based in Cambridge, UK.</p>
@@ -570,6 +643,7 @@
 <footer class="site-foot wrap">
   <p>© 2026 Maciek Geneja · Loughborough, UK</p>
   <div class="socials">
+    <a href="/blog">Writing</a>
     <a href="mailto:maciekgeneja@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/maciekgeneja" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a href="https://github.com/Maseeek" target="_blank" rel="noopener noreferrer">GitHub</a>
