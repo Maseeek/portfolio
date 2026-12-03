@@ -484,3 +484,76 @@ if('IntersectionObserver' in window){
 }else{
   document.querySelectorAll('.reveal,.grades').forEach(el=>el.classList.add('in'));
 }
+
+/* === EVENT QR CONNECT SHEET JS === */
+(function(){
+  const connectDialog=document.getElementById('connect-dialog');
+  if(!connectDialog)return;
+  if(typeof morphDialog==='function')morphDialog(connectDialog,'[data-open-connect]');
+  connectDialog.addEventListener('click',e=>{
+    if(e.target===connectDialog){
+      const r=connectDialog.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)connectDialog.close();
+    }
+  });
+  const avatar=document.getElementById('connect-avatar');
+  const heroSource=document.querySelector('.photo-card source');
+  const heroPhoto=document.querySelector('.photo-card img');
+  if(avatar){
+    const src=(heroSource&&heroSource.getAttribute('srcset'))||(heroPhoto&&(heroPhoto.currentSrc||heroPhoto.getAttribute('src')));
+    if(src)avatar.src=src;
+  }
+  const toast=document.getElementById('connect-toast');
+  const showToast=msg=>{if(!toast)return;toast.textContent=msg;clearTimeout(toast._t);toast._t=setTimeout(()=>{toast.textContent=''},2400);};
+  connectDialog.querySelectorAll('[data-connect-copy]').forEach(btn=>{
+    btn.addEventListener('click',async()=>{
+      const val=btn.dataset.connectCopy;
+      try{await navigator.clipboard.writeText(val);showToast('Email copied to clipboard.');}
+      catch(_){showToast(val);}
+    });
+  });
+  const vcfBtn=document.getElementById('connect-save-vcf');
+  if(vcfBtn){
+    vcfBtn.addEventListener('click',()=>{
+      const vcf=[
+        'BEGIN:VCARD','VERSION:3.0','N:Geneja;Maciek;;;','FN:Maciek Geneja',
+        'TITLE:Software Engineer — Enterprise Systems, Applied AI & Full-Stack',
+        'ORG:Next plc','TEL;TYPE=CELL,VOICE:+447383557416',
+        'EMAIL;TYPE=INTERNET:maciekgeneja@gmail.com',
+        'URL:https://maciekgeneja.me','ADR;TYPE=HOME:;;Cambridge;;;UK',
+        'NOTE:LinkedIn: https://www.linkedin.com/in/maciekgeneja | GitHub: https://github.com/Maseeek | X: https://x.com/maseeek',
+        'END:VCARD'
+      ].join('\r\n');
+      const blob=new Blob([vcf],{type:'text/vcard;charset=utf-8'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='Maciek-Geneja.vcf';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+      showToast('Contact card downloaded (.vcf)');
+    });
+  }
+  const params=new URLSearchParams(location.search);
+  const hash=(location.hash||'').toLowerCase();
+  const shouldOpen=params.has('c')||params.has('connect')||params.has('hi')||params.has('card')||hash==='#connect'||hash==='#hi';
+  if(shouldOpen){
+    const openConnect=()=>{
+      if(!connectDialog.open){
+        connectDialog.showModal();
+        const shell=connectDialog.querySelector('.connect-shell');
+        if(shell)shell.focus({preventScroll:true});
+      }
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(openConnect),{once:true});
+    else requestAnimationFrame(openConnect);
+    connectDialog.addEventListener('close',()=>{
+      try{
+        const u=new URL(location.href);
+        ['c','connect','hi','card'].forEach(k=>u.searchParams.delete(k));
+        if(u.hash.toLowerCase()==='#connect'||u.hash.toLowerCase()==='#hi')u.hash='';
+        history.replaceState(null,'',u.pathname+u.search+u.hash);
+      }catch(_){}
+    },{once:true});
+  }
+})();
+/* === END EVENT QR CONNECT SHEET JS === */
