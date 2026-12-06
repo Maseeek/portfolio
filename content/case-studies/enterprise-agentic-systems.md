@@ -43,7 +43,7 @@ Two old HP Pavilion laptops are next. They'll get a light headless Linux install
 
 ## Tools, and giving back
 
-I drive the agents with T3 Code and Oh My Pi. T3 Code is open source, and I've had two pull requests merged upstream. [#17530](https://github.com/pingdotgg/t3code/pull/17530) added subscription quota tracking, with usage-limit bars on desktop and mobile and a hardened localhost OAuth redirect. [#20264](https://github.com/pingdotgg/t3code/pull/20264) fixed terminal links so file paths with Unicode characters stay intact.
+I drive the agents with T3 Code and Oh My Pi. T3 Code is open source, and I've had four pull requests merged upstream: [#17530](https://github.com/pingdotgg/t3code/pull/17530) added subscription quota tracking with usage-limit bars on desktop and mobile and a hardened localhost OAuth redirect, [#20264](https://github.com/pingdotgg/t3code/pull/20264) fixed terminal links so file paths with Unicode characters stay intact, [#41760](https://github.com/pingdotgg/t3code/pull/41760) fixed `.ignore` patterns ending in an escaped backslash, and [#41763](https://github.com/pingdotgg/t3code/pull/41763) mapped `.cjs` file links to the JavaScript icon on mobile.
 
 ## Taking it to work
 

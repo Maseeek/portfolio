@@ -33,7 +33,7 @@ _Avoid_: Data entry, prompt writer
 ### Technical Projects
 
 **Keep Safe**:
-A remote browser auth-handoff ecosystem enabling AI coding agents (Claude Code, Codex, Antigravity, T3 Code) to pause on login walls, stream an isolated or loopback-attached Chromium browser via CDP over WebSockets to a stateless mobile PWA, and resume cleanly after owner handback. Enforces separate agent, owner, and revocable 7-day SHA-256 device keys, private-IP SSRF proxy checks, cross-frame password-field clearing, and MCP tool integration (`request_login`, `wait_for_login`).
+A remote browser auth-handoff ecosystem enabling AI coding agents (Claude Code, Codex, Antigravity, T3 Code) to pause on login walls, stream an isolated Chromium context or anti-detection Linux desktop Chrome (Xvfb/X11 + AT-SPI2) over an end-to-end encrypted WebSocket (`P-256 ECDH`, `HKDF-SHA-256`, `AES-256-GCM`) to a stateless mobile PWA with form-first sign-in and an optional WebAuthn PRF passkey-encrypted phone vault, and resume cleanly after owner handback. Enforces separate agent, owner, and revocable 30-day rolling SHA-256 device keys, private-IP SSRF proxy checks, cross-frame password-field clearing, and MCP tool integration (`request_login`, `wait_for_login`, `get_login_request`).
 _Avoid_: Password manager, proxy VPN
 
 **Do It**:
